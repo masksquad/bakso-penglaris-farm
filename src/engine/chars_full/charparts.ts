@@ -831,29 +831,86 @@ export function hatTex(who: Who, view: View): PartTex | null {
         g.beginPath(); g.rect(bx - rx * 0.14, ry * 0.06, rx * 0.28, 0.05); fillInk(g, '#5b7fb5', 0.005);   // ikat kepang
       }
     } else if (L.hat === 'hijab') {
-      // hijab emak-emak: tudung warna menutup kepala + tirai samping ke bahu, band dalam tipis,
-      // TANPA kepang/band putih biarawati (beda dari 'veil'). Wajah tetap terbuka.
+      // hijab emak-emak (redesign 2026-12-12, Sunpeb: versi lama kebaca helm/blok rambut):
+      // SATU siluet kain kontinu — drape bulat menutup rambut/leher/bahu, bukaan wajah oval
+      // (even-odd cut, wajah+ekspresi+shading tetap terlihat), kain jatuh ke dada dengan hem
+      // bergelombang lembut, garis lipatan/drape, lilitan bawah dagu, bros kecil. TANPA band
+      // ciput keras, TANPA slab samping terpisah, TANPA rambut terlihat (bun tertutup crown).
+      // Bukaan depan: atas -0.60ry (di bawah garis rambut bun, di atas alis -0.44ry),
+      // samping +-0.74rx (clear mata/kacamata/blush), bawah +0.84ry (di bawah mulut grin
+      // +0.70ry, kain melilit bawah dagu). Hem maks +1.44ry (canvas bawah +1.55ry).
+      const foldD = 'rgba(36,23,38,.27)', foldL = 'rgba(255,255,255,.26)';
+      const brooch = (x: number, y: number) => { g.beginPath(); g.arc(x, y, 0.024, 0, 7); fillInk(g, '#f2c94c', 0.005);
+        g.beginPath(); g.arc(x, y, 0.011, 0, 7); fillInk(g, band, 0.004); };
       if (view === 'back') {
-        const C = () => { g.moveTo(-rx * 1.22, ry * 1.3); g.lineTo(-rx * 1.28, -ry * 0.6); g.quadraticCurveTo(-rx * 1.1, -ry * 1.15, 0, -ry * 1.28); g.quadraticCurveTo(rx * 1.1, -ry * 1.15, rx * 1.28, -ry * 0.6); g.lineTo(rx * 1.22, ry * 1.3); g.quadraticCurveTo(0, ry * 1.42, -rx * 1.22, ry * 1.3); g.closePath(); };
-        inkUnder(g, C, 0.6);
-        g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.02, '#c8bccf');
-        g.beginPath(); C(); inkS(g);
+        // belakang: drape penuh sampai bahu/dada belakang, hem bergelombang, lipatan vertikal
+        const S = () => { g.moveTo(0, -ry * 1.36);
+          g.bezierCurveTo(rx * 0.64, -ry * 1.34, rx * 1.06, -ry * 1.0, rx * 1.14, -ry * 0.42);
+          g.bezierCurveTo(rx * 1.2, ry * 0.1, rx * 1.2, ry * 0.62, rx * 1.14, ry * 1.02);
+          g.bezierCurveTo(rx * 1.1, ry * 1.2, rx * 1.14, ry * 1.28, rx * 1.04, ry * 1.36);
+          g.quadraticCurveTo(rx * 0.74, ry * 1.25, rx * 0.47, ry * 1.41);
+          g.quadraticCurveTo(rx * 0.22, ry * 1.31, 0, ry * 1.45);
+          g.quadraticCurveTo(-rx * 0.22, ry * 1.31, -rx * 0.47, ry * 1.41);
+          g.quadraticCurveTo(-rx * 0.74, ry * 1.25, -rx * 1.04, ry * 1.36);
+          g.bezierCurveTo(-rx * 1.14, ry * 1.28, -rx * 1.1, ry * 1.2, -rx * 1.14, ry * 1.02);
+          g.bezierCurveTo(-rx * 1.2, ry * 0.62, -rx * 1.2, ry * 0.1, -rx * 1.14, -ry * 0.42);
+          g.bezierCurveTo(-rx * 1.06, -ry * 1.0, -rx * 0.64, -ry * 1.34, 0, -ry * 1.36); g.closePath(); };
+        g.beginPath(); S(); g.fillStyle = col; g.fill(); celBand(g, S, 0.04, 0.02, '#c8bccf');
+        brush(g, [-rx * 0.32, -ry * 1.2], [rx * 0.16, -ry * 1.3], [rx * 0.58, -ry * 1.06], 0.002, 0.009, 0.001, foldL);
+        for (const s of [-1, 1]) brush(g, [s * rx * 0.52, -ry * 0.85], [s * rx * 0.66, ry * 0.25], [s * rx * 0.56, ry * 1.28], 0.002, 0.008, 0.001, foldD);
+        brush(g, [0, -ry * 1.02], [rx * 0.03, ry * 0.2], [0, ry * 1.3], 0.001, 0.005, 0.001, 'rgba(36,23,38,.15)');
+        g.beginPath(); S(); inkS(g);
       } else if (view === 'side') {
-        const C = () => { g.moveTo(rx * 0.18, -ry * 0.78); g.quadraticCurveTo(-rx * 0.5, -ry * 1.28, -rx * 1.15, -ry * 0.9); g.lineTo(-rx * 1.25, ry * 0.2); g.lineTo(-rx * 1.18, ry * 1.3); g.lineTo(rx * 0.05, ry * 1.3); g.lineTo(rx * 0.12, ry * 0.25); g.lineTo(rx * 0.22, -ry * 0.3); g.closePath(); };
-        inkUnder(g, C, 0.6);
-        g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.02, '#c8bccf');
-        g.beginPath(); C(); inkS(g);
+        // samping (wajah +x): drape di belakang wajah, tepi depan melengkung dari dahi turun
+        // melilit bawah dagu lalu jatuh ke dada; belakang jatuh ke punggung, hem bergelombang
+        const S = () => { g.moveTo(rx * 0.66, -ry * 0.8);
+          g.bezierCurveTo(rx * 0.42, -ry * 1.22, -rx * 0.3, -ry * 1.4, -rx * 0.84, -ry * 1.14);
+          g.bezierCurveTo(-rx * 1.18, -ry * 0.86, -rx * 1.24, -ry * 0.18, -rx * 1.2, ry * 0.46);
+          g.bezierCurveTo(-rx * 1.17, ry * 0.88, -rx * 1.22, ry * 1.12, -rx * 1.08, ry * 1.33);
+          g.quadraticCurveTo(-rx * 0.7, ry * 1.23, -rx * 0.38, ry * 1.41);
+          g.quadraticCurveTo(-rx * 0.04, ry * 1.29, rx * 0.3, ry * 1.39);
+          g.bezierCurveTo(rx * 0.44, ry * 1.2, rx * 0.5, ry * 1.04, rx * 0.52, ry * 0.9);
+          g.bezierCurveTo(rx * 0.34, ry * 0.8, rx * 0.2, ry * 0.66, rx * 0.2, ry * 0.3);
+          g.bezierCurveTo(rx * 0.2, -ry * 0.08, rx * 0.26, -ry * 0.42, rx * 0.42, -ry * 0.64);
+          g.quadraticCurveTo(rx * 0.54, -ry * 0.76, rx * 0.66, -ry * 0.8); g.closePath(); };
+        g.beginPath(); S(); g.fillStyle = col; g.fill(); celBand(g, S, 0.04, 0.02, '#c8bccf');
+        brush(g, [-rx * 0.3, -ry * 1.22], [rx * 0.1, -ry * 1.3], [rx * 0.42, -ry * 1.02], 0.002, 0.009, 0.001, foldL);
+        brush(g, [-rx * 0.72, -ry * 0.72], [-rx * 0.92, ry * 0.25], [-rx * 0.8, ry * 1.18], 0.002, 0.008, 0.001, foldD);
+        brush(g, [-rx * 0.3, -ry * 0.55], [-rx * 0.42, ry * 0.4], [-rx * 0.34, ry * 1.26], 0.002, 0.007, 0.001, foldD);
+        brush(g, [rx * 0.22, ry * 0.6], [rx * 0.44, ry * 0.92], [rx * 0.4, ry * 1.28], 0.002, 0.007, 0.001, foldD);
+        g.beginPath(); S(); inkS(g);
+        brooch(rx * 0.36, ry * 1.04);
       } else {
-        const cap = () => { g.moveTo(-rx * 1.28, -ry * 0.28); g.quadraticCurveTo(-rx * 1.32, -ry * 1.1, 0, -ry * 1.28); g.quadraticCurveTo(rx * 1.32, -ry * 1.1, rx * 1.28, -ry * 0.28); g.lineTo(rx * 0.96, -ry * 0.52); g.quadraticCurveTo(0, -ry * 0.76, -rx * 0.96, -ry * 0.52); g.closePath(); };
-        inkUnder(g, cap, 0.6);
-        g.beginPath(); cap(); g.fillStyle = col; g.fill(); celBand(g, cap, 0.04, 0.02, '#c8bccf');
-        g.beginPath(); cap(); inkS(g);
-        const drape = (s: number) => { g.moveTo(s * rx * 1.28, -ry * 0.28); g.quadraticCurveTo(s * rx * 1.32, ry * 0.55, s * rx * 1.2, ry * 1.3); g.lineTo(s * rx * 0.86, ry * 1.3); g.quadraticCurveTo(s * rx * 0.96, ry * 0.3, s * rx * 0.94, -ry * 0.28); g.quadraticCurveTo(s * rx * 1.1, -ry * 0.4, s * rx * 1.28, -ry * 0.28); g.closePath(); };
-        for (const s of [-1, 1]) { g.beginPath(); drape(s); g.fillStyle = col; g.fill(); inkS(g); }
-        // ciput tipis di dahi (warna band per karakter)
-        g.beginPath(); g.moveTo(-rx * 0.98, -ry * 0.6); g.quadraticCurveTo(0, -ry * 0.76, rx * 0.98, -ry * 0.6); g.lineTo(rx * 0.98, -ry * 0.5); g.quadraticCurveTo(0, -ry * 0.64, -rx * 0.98, -ry * 0.5); g.closePath(); fillInk(g, band, 0.005);
-        // bros kecil di sisi tirai
-        g.beginPath(); g.arc(rx * 1.08, ry * 0.32, 0.02, 0, 7); fillInk(g, '#f2c94c', 0.005);
+        // depan: satu siluet + bukaan oval (winding berlawanan -> lubang even-odd/nonzero)
+        const S = () => { g.moveTo(0, -ry * 1.37);
+          g.bezierCurveTo(rx * 0.58, -ry * 1.36, rx * 0.98, -ry * 1.04, rx * 1.08, -ry * 0.48);
+          g.bezierCurveTo(rx * 1.15, -ry * 0.02, rx * 1.16, ry * 0.45, rx * 1.12, ry * 0.85);
+          g.bezierCurveTo(rx * 1.1, ry * 1.1, rx * 1.2, ry * 1.24, rx * 1.08, ry * 1.36);
+          g.quadraticCurveTo(rx * 0.76, ry * 1.22, rx * 0.48, ry * 1.42);
+          g.quadraticCurveTo(rx * 0.22, ry * 1.28, 0, ry * 1.43);
+          g.quadraticCurveTo(-rx * 0.22, ry * 1.28, -rx * 0.48, ry * 1.42);
+          g.quadraticCurveTo(-rx * 0.76, ry * 1.22, -rx * 1.08, ry * 1.36);
+          g.bezierCurveTo(-rx * 1.2, ry * 1.24, -rx * 1.1, ry * 1.1, -rx * 1.12, ry * 0.85);
+          g.bezierCurveTo(-rx * 1.16, ry * 0.45, -rx * 1.15, -ry * 0.02, -rx * 1.08, -ry * 0.48);
+          g.bezierCurveTo(-rx * 0.98, -ry * 1.04, -rx * 0.58, -ry * 1.36, 0, -ry * 1.37); g.closePath(); };
+        const O = () => { g.moveTo(0, -ry * 0.6);
+          g.bezierCurveTo(-rx * 0.52, -ry * 0.58, -rx * 0.73, -ry * 0.3, -rx * 0.74, ry * 0.08);
+          g.bezierCurveTo(-rx * 0.74, ry * 0.44, -rx * 0.5, ry * 0.76, 0, ry * 0.84);
+          g.bezierCurveTo(rx * 0.5, ry * 0.76, rx * 0.74, ry * 0.44, rx * 0.74, ry * 0.08);
+          g.bezierCurveTo(rx * 0.73, -ry * 0.3, rx * 0.52, -ry * 0.58, 0, -ry * 0.6); g.closePath(); };
+        const P = () => { S(); O(); };
+        g.beginPath(); P(); g.fillStyle = col; g.fill('evenodd'); celBand(g, P, 0.04, 0.02, '#c8bccf');
+        // lipatan kain: crown sheen + drape samping mengikuti bukaan + jatuh dada + lilitan dagu
+        brush(g, [-rx * 0.34, -ry * 1.2], [rx * 0.14, -ry * 1.3], [rx * 0.56, -ry * 1.08], 0.002, 0.009, 0.001, foldL);
+        brush(g, [-rx * 0.86, -ry * 0.62], [-rx * 0.95, ry * 0.1], [-rx * 0.9, ry * 0.8], 0.002, 0.01, 0.001, foldD);
+        brush(g, [rx * 0.86, -ry * 0.62], [rx * 0.95, ry * 0.1], [rx * 0.9, ry * 0.8], 0.002, 0.01, 0.001, foldL);
+        brush(g, [-rx * 0.7, ry * 0.55], [0, ry * 1.25], [rx * 0.7, ry * 0.55], 0.002, 0.009, 0.001, foldD);
+        brush(g, [rx * 0.82, ry * 0.7], [rx * 0.34, ry * 1.06], [-rx * 0.3, ry * 1.34], 0.002, 0.01, 0.001, foldD);
+        brush(g, [rx * 0.88, ry * 0.88], [rx * 0.44, ry * 1.2], [-rx * 0.08, ry * 1.4], 0.002, 0.007, 0.001, foldL);
+        brush(g, [-rx * 0.58, ry * 0.98], [-rx * 0.64, ry * 1.16], [-rx * 0.6, ry * 1.32], 0.002, 0.007, 0.001, foldD);
+        g.beginPath(); S(); inkS(g);
+        g.beginPath(); O(); inkS(g, 0.01);
+        brooch(rx * 0.62, ry * 0.98);
       }
     } else if (L.hat === 'shroud') {
       // kuntilanak: tirai rambut hitam menutupi muka, hanya satu mata mengintip lewat celah.

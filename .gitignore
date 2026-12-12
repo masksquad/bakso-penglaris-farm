@@ -1,0 +1,4 @@
+node_modules/
+out/
+.ci-chrome/
+public/03_bakso_v2/*.wav

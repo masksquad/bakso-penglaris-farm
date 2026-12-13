@@ -1,4 +1,4 @@
-name: Render Bakso Penglaris v2 KIT GABUNGAN (farm)
+name: Render Kontrakan Kosong KIT GABUNGAN (farm)
 
 # One GitHub-hosted runner per chunk (16 chunks, all in parallel on a free
 # account's 20-job concurrency). Each job renders its frame range of the
@@ -18,7 +18,7 @@ name: Render Bakso Penglaris v2 KIT GABUNGAN (farm)
 #   3. Chunk ranges are computed by the `plan` job from TOTAL_FRAMES, so
 #      re-timing the episode only means changing one number.
 #
-# Fired manually: Actions -> "Render Bakso Penglaris v2 KIT GABUNGAN (farm)" -> Run workflow.
+# Fired manually: Actions -> "Render Kontrakan Kosong KIT GABUNGAN (farm)" -> Run workflow.
 # A push to main that touches the synced project files also fires it;
 # on a push the workflow_dispatch inputs are empty and the defaults in
 # the plan job apply.
@@ -33,11 +33,11 @@ on:
       episode:
         description: "Episode folder name under episodes/ and public/"
         required: false
-        default: "03_bakso_v2"
+        default: "04_kontrakan"
       total_frames:
-        description: "Total frames of the composition at 30 fps (1853 = 61.05 s VO+gaps + 0.7 s tail; re-check after the final timing lock)"
+        description: "Total frames of the composition at 30 fps (1728 = 52.5 s VO + 3.4 s meme gaps + 1.7 s end card)"
         required: false
-        default: "1935"
+        default: "1728"
       chunks:
         description: "Number of parallel chunk jobs"
         required: false
@@ -45,7 +45,7 @@ on:
       audio_file:
         description: "Mixed episode audio inside public/, muxed by the assemble job"
         required: false
-        default: "public/03_bakso_v2/mix.wav"
+        default: "public/04_kontrakan/mix.wav"
       render_scale:
         description: "1 = native 1080x1920. Lower (e.g. 0.6666667) only as a timeout escape hatch; the final then comes out at that scale."
         required: false
@@ -98,10 +98,10 @@ jobs:
               return v if v else default
 
           comp_id      = pick("IN_COMP_ID", "Video")
-          episode      = pick("IN_EPISODE", "03_bakso_v2")
-          total_frames = int(pick("IN_TOTAL_FRAMES", "1935"))
+          episode      = pick("IN_EPISODE", "04_kontrakan")
+          total_frames = int(pick("IN_TOTAL_FRAMES", "1728"))
           n_chunks     = int(pick("IN_CHUNKS", "16"))
-          audio_file   = pick("IN_AUDIO_FILE", "public/03_bakso_v2/mix.wav")
+          audio_file   = pick("IN_AUDIO_FILE", "public/04_kontrakan/mix.wav")
           render_scale = pick("IN_RENDER_SCALE", "1")
           crf          = pick("IN_CRF", "18")
 
@@ -197,7 +197,7 @@ jobs:
 
       - name: Render chunk ${{ matrix.chunk.id }} (frames ${{ matrix.chunk.frames }})
         env:
-          VIDEO: 03_bakso_v2
+          VIDEO: 04_kontrakan
           REMOTION_LOOK: full
           COMP_ID: ${{ needs.plan.outputs.comp_id }}
           RENDER_SCALE: ${{ needs.plan.outputs.render_scale }}
@@ -283,7 +283,7 @@ jobs:
           [ "$total" = "$TOTAL_FRAMES" ] || { echo "frame count mismatch — a chunk is missing or short" >&2; exit 1; }
 
           mkdir -p out
-          FINAL="out/bakso-penglaris-${EPISODE}-final.mp4"
+          FINAL="out/kontrakan-kosong-${EPISODE}-final.mp4"
           # One encode pass: concat + setpts re-stamp (kills per-chunk
           # timestamp drift at the seams, same trick as the local farm
           # assembly) + the episode mix as AAC. Picture is native
@@ -305,7 +305,7 @@ jobs:
       - name: Upload final video
         uses: actions/upload-artifact@v4
         with:
-          name: bakso-penglaris-v2-final
-          path: out/bakso-penglaris-${{ needs.plan.outputs.episode }}-final.mp4
+          name: kontrakan-kosong-final
+          path: out/kontrakan-kosong-${{ needs.plan.outputs.episode }}-final.mp4
           retention-days: 14
           if-no-files-found: error

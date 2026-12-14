@@ -4,8 +4,8 @@ MANIFEST.txt
 ci-assets.sha256
 package-lock.json
 package.json
-public/04_kontrakan/mix.wav.b64
-public/04_kontrakan/voice.wav.b64
+public/05_ojol_nenek/mix.wav.b64
+public/05_ojol_nenek/voice.wav.b64
 remotion.config.ts
 scripts/decode-assets.sh
 src/Root.tsx
@@ -30,6 +30,7 @@ src/engine/kits/grocery/store.tsx
 src/engine/kits/indoor/rumah.tsx
 src/engine/kits/jadul/jadul.tsx
 src/engine/kits/kampung/kampung.tsx
+src/engine/kits/legacy/background-ojol.tsx
 src/engine/kits/legacy/base.tsx
 src/engine/kits/legacy/cast-ep10.ts
 src/engine/kits/legacy/cast-ep5.ts
@@ -47,6 +48,7 @@ src/engine/kits/legacy/props-ep6.tsx
 src/engine/kits/legacy/props-ep7.tsx
 src/engine/kits/legacy/props-ep8.tsx
 src/engine/kits/legacy/props-ep9.tsx
+src/engine/kits/legacy/props-ojol.tsx
 src/engine/kits/legacy/sets-ep10.tsx
 src/engine/kits/legacy/sets-ep5.tsx
 src/engine/kits/legacy/sets-ep6.tsx
@@ -104,6 +106,14 @@ src/videos/04_kontrakan/stage.ts
 src/videos/04_kontrakan/takes.ts
 src/videos/04_kontrakan/timeline.ts
 src/videos/04_kontrakan/tsconfig.json
+src/videos/05_ojol_nenek/look.ts
+src/videos/05_ojol_nenek/mix_ojol.py
+src/videos/05_ojol_nenek/set.tsx
+src/videos/05_ojol_nenek/solids.ts
+src/videos/05_ojol_nenek/stage.ts
+src/videos/05_ojol_nenek/takes.ts
+src/videos/05_ojol_nenek/timeline.ts
+src/videos/05_ojol_nenek/tsconfig.json
 src/videos/_legacy_test/ENGINE
 src/videos/_legacy_test/VERSION
 src/videos/_legacy_test/look.ts
